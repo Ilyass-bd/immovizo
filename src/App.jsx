@@ -97,7 +97,7 @@ export default function App() {
       {page !== 'search' && (
         <footer>
           <p className="brand"><bdi>{config.name}</bdi></p>
-          <address>{config.address[lang]}<br /><a href={`tel:${config.phone.replace(/\s/g, '')}`} dir="ltr">{config.phone}</a><br /><a href="#/write">{t.navWrite}</a></address>
+          <address>{config.address[lang]}<br /><a href={`tel:${config.phone.replace(/\s/g, '')}`} dir="ltr">{config.phone}</a><br /><a href={`mailto:${config.email}`} dir="ltr">{config.email}</a><br /><a href="#/write">{t.navWrite}</a></address>
           <p className="muted">{t.sample}<br /><a href="#/owner">{t.owner}</a></p>
         </footer>
       )}
