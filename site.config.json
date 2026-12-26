@@ -33,17 +33,24 @@
       },
       {
         "id": "landRegistry",
-        "percent": 1.5
+        "percent": 1.5,
+        "fixed": 100
       },
       {
         "id": "notary",
-        "percent": 1
+        "percent": 1,
+        "estimate": true
       },
       {
         "id": "agency",
-        "percent": 2.5
+        "percent": 2.5,
+        "estimate": true
       }
     ],
+    "surcharge": {
+      "percent": 2,
+      "above": 300000
+    },
     "rent": {
       "depositMonths": 2,
       "agencyMonths": 1

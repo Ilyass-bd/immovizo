@@ -88,9 +88,10 @@ export default function Home({ t, lang, home, homes, busy, offline, reload, save
           <button className="button line" aria-pressed={saved.includes(home.id)} onClick={() => save(home.id)}>{saved.includes(home.id) ? '♥' : '♡'} {t.save}</button>
           <h2>{t.firstDay}</h2>
           <dl className="data">
-            {cost.lines.map((l) => <div key={l.id}><dt>{t.lines[l.id]}{l.percent ? <span className="muted"> {l.percent} %</span> : null}</dt><dd><bdi>{money(l.amount, lang)}</bdi></dd></div>)}
+            {cost.lines.map((l) => <div key={l.id}><dt>{t.lines[l.id]}{l.percent ? <span className="muted"> <bdi dir="ltr">{l.percent}&nbsp;%{l.fixed ? ` + ${l.fixed}\u00a0DH` : ''}</bdi>{l.estimate ? `, ${t.approx}` : ''}</span> : null}</dt><dd><bdi>{money(l.amount, lang)}</bdi></dd></div>)}
             <div className="sum"><dt>{t.total}</dt><dd><bdi>{money(cost.total, lang)}</bdi></dd></div>
           </dl>
+          {home.deal === 'sale' && home.price > config.fees.surcharge.above && <p className="muted small">{t.surcharge.replace('{p}', config.fees.surcharge.percent)}</p>}
           <p className="muted small">{t.estimate}</p>
         </div>
         <aside>{visit}</aside>

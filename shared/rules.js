@@ -25,7 +25,7 @@ export const freeHours = (config, busy, day) => config.visits.hours.filter((h) =
 /** What the buyer or tenant pays on the first day, line by line. An estimate. */
 export function firstDay(config, home) {
   const lines = home.deal === 'sale'
-    ? [{ id: 'price', amount: home.price }, ...config.fees.sale.map((f) => ({ id: f.id, percent: f.percent, amount: Math.round(home.price * f.percent / 100) }))]
+    ? [{ id: 'price', amount: home.price }, ...config.fees.sale.map(({ id, percent, fixed = 0, estimate }) => ({ id, percent, fixed, estimate, amount: Math.round(home.price * percent / 100) + fixed }))]
     : [{ id: 'firstMonth', amount: home.price }, { id: 'deposit', amount: home.price * config.fees.rent.depositMonths }, { id: 'agency', amount: home.price * config.fees.rent.agencyMonths }]
   return { lines, total: lines.reduce((sum, l) => sum + l.amount, 0) }
 }

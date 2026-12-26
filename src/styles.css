@@ -85,6 +85,7 @@ legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; }
 .stories dl div, .data div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.65rem; border-bottom: 1px solid var(--line); }
 .stories dt { font-weight: 500; }
 .stories dd, .data dd { font-weight: 700; text-align: end; }
+.data:has(.sum) dd { white-space: nowrap; }
 
 /* Map: the list and the map side by side. */
 .page-search .top { border-bottom: 1px solid var(--line); }

@@ -72,7 +72,7 @@ test('a home sold or let takes no more visits', async () => {
 })
 
 test('the first-day cost and the search', () => {
-  assert.equal(firstDay(config, { deal: 'sale', price: 1_000_000 }).total, 1_090_000)
+  assert.equal(firstDay(config, { deal: 'sale', price: 1_000_000 }).total, 1_090_100)
   assert.equal(firstDay(config, { deal: 'rent', price: 5000 }).total, 20_000)
   const cheap = search(config.homes, { deal: 'sale', max: 1_500_000 })
   assert.deepEqual(cheap.map((h) => h.id), ['h4', 'h1'])
