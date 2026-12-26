@@ -1,0 +1,33 @@
+{
+  "name": "Atba Immobilier",
+  "whatsappNumber": "+212701146769",
+  "phone": "+212 701 146 769",
+  "timeZone": "Africa/Casablanca",
+  "address": { "fr": "Boulevard d’Anfa, Casablanca (adresse fictive)", "en": "Boulevard d’Anfa, Casablanca (sample address)", "ar": "شارع أنفا، الدار البيضاء (عنوان وهمي)" },
+  "visits": { "days": 14, "closedDays": [0], "hours": [10, 11, 12, 14, 15, 16, 17, 18] },
+  "fees": {
+    "sale": [ { "id": "registration", "percent": 4 }, { "id": "landRegistry", "percent": 1.5 }, { "id": "notary", "percent": 1 }, { "id": "agency", "percent": 2.5 } ],
+    "rent": { "depositMonths": 2, "agencyMonths": 1 }
+  },
+  "areas": [
+    { "id": "maarif", "fr": "Maârif", "en": "Maarif", "ar": "المعاريف" },
+    { "id": "gauthier", "fr": "Gauthier", "en": "Gauthier", "ar": "گوتيي" },
+    { "id": "anfa", "fr": "Anfa", "en": "Anfa", "ar": "أنفا" },
+    { "id": "aindiab", "fr": "Aïn Diab", "en": "Ain Diab", "ar": "عين الذياب" },
+    { "id": "bourgogne", "fr": "Bourgogne", "en": "Bourgogne", "ar": "بوركون" },
+    { "id": "oulfa", "fr": "Oulfa", "en": "Oulfa", "ar": "الألفة" },
+    { "id": "sidimaarouf", "fr": "Sidi Maârouf", "en": "Sidi Maarouf", "ar": "سيدي معروف" },
+    { "id": "californie", "fr": "Californie", "en": "Californie", "ar": "كاليفورنيا" }
+  ],
+  "homes": [
+    { "id": "h1", "deal": "sale", "kind": "apartment", "area": "maarif", "price": 1250000, "surface": 86, "bedrooms": 2, "floor": 3, "photos": ["maarif", "kitchen", "bedroom"], "features": ["lift", "balcony"] },
+    { "id": "h2", "deal": "rent", "kind": "studio", "area": "gauthier", "price": 4500, "surface": 38, "bedrooms": 0, "floor": 2, "photos": ["gauthier"], "features": ["furnished", "lift"] },
+    { "id": "h3", "deal": "sale", "kind": "villa", "area": "anfa", "price": 7800000, "surface": 340, "bedrooms": 4, "photos": ["anfa"], "features": ["pool", "garden", "parking"] },
+    { "id": "h4", "deal": "sale", "kind": "apartment", "area": "oulfa", "price": 620000, "surface": 68, "bedrooms": 2, "floor": 4, "photos": ["oulfa"], "features": ["balcony"] },
+    { "id": "h5", "deal": "rent", "kind": "apartment", "area": "bourgogne", "price": 9000, "surface": 112, "bedrooms": 3, "floor": 6, "photos": ["bourgogne", "kitchen"], "features": ["lift", "parking", "furnished"] },
+    { "id": "h6", "deal": "sale", "kind": "apartment", "area": "aindiab", "price": 2600000, "surface": 124, "bedrooms": 3, "floor": 2, "photos": ["aindiab", "bedroom"], "features": ["balcony", "parking", "lift"] },
+    { "id": "h7", "deal": "rent", "kind": "apartment", "area": "sidimaarouf", "price": 5500, "surface": 64, "bedrooms": 1, "floor": 1, "photos": ["sidimaarouf"], "features": ["parking"] },
+    { "id": "h8", "deal": "rent", "kind": "villa", "area": "californie", "price": 22000, "surface": 280, "bedrooms": 4, "photos": ["californie"], "features": ["garden", "parking"] },
+    { "id": "h9", "deal": "sale", "kind": "duplex", "area": "gauthier", "price": 2150000, "surface": 140, "bedrooms": 2, "floor": 5, "photos": ["racine", "kitchen"], "features": ["lift", "parking"] }
+  ]
+}
