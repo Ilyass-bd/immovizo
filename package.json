@@ -1,12 +1,12 @@
 {
-  "name": "atba-immobilier",
+  "name": "immovizo",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "test": "node --test",
     "build": "vite build",
-    "db": "wrangler d1 execute atba-immobilier --local --file=schema.sql",
+    "db": "wrangler d1 execute immovizo --local --file=schema.sql",
     "start": "npm run build && npm run db && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },

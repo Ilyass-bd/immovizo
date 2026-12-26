@@ -10,10 +10,10 @@ import Owner from './Owner.jsx'
 const languages = { fr: ['FR', 'Français'], en: ['EN', 'English'], ar: ['ع', 'العربية'] }
 const read = (key) => { try { return localStorage.getItem(key) } catch { return null } }
 const write = (key, value) => { try { localStorage.setItem(key, value) } catch { /* private browsing */ } }
-const firstLang = () => [read('atba-lang'), ...navigator.languages].map((c) => c?.slice(0, 2)).find((c) => strings[c]) ?? 'fr'
+const firstLang = () => [read('immovizo-lang'), ...navigator.languages].map((c) => c?.slice(0, 2)).find((c) => strings[c]) ?? 'fr'
 // With no saved choice, the page follows the phone's light or dark setting.
-const firstDark = () => (read('atba-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'
-const firstSaved = () => { try { const list = JSON.parse(read('atba-saved')); return Array.isArray(list) ? list : [] } catch { return [] } }
+const firstDark = () => (read('immovizo-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'
+const firstSaved = () => { try { const list = JSON.parse(read('immovizo-saved')); return Array.isArray(list) ? list : [] } catch { return [] } }
 
 export default function App() {
   const [lang, setLang] = useState(firstLang)
@@ -51,16 +51,16 @@ export default function App() {
   const save = (id) => {
     const next = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id]
     setSaved(next)
-    write('atba-saved', JSON.stringify(next))
+    write('immovizo-saved', JSON.stringify(next))
   }
   const browse = (deal) => { setFilters({ ...start, deal }); location.hash = '#/search' }
 
   const tools = (
     <div className="tools">
       <div role="group" aria-label={t.language} className="languages">
-        {Object.entries(languages).map(([code, [label, full]]) => <button key={code} lang={code} aria-label={full} aria-pressed={lang === code} onClick={() => { setLang(code); write('atba-lang', code) }}>{label}</button>)}
+        {Object.entries(languages).map(([code, [label, full]]) => <button key={code} lang={code} aria-label={full} aria-pressed={lang === code} onClick={() => { setLang(code); write('immovizo-lang', code) }}>{label}</button>)}
       </div>
-      <button className="theme" aria-label={t.darkMode} aria-pressed={dark} onClick={() => { setDark(!dark); write('atba-theme', dark ? 'light' : 'dark') }}>
+      <button className="theme" aria-label={t.darkMode} aria-pressed={dark} onClick={() => { setDark(!dark); write('immovizo-theme', dark ? 'light' : 'dark') }}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />}
         </svg>

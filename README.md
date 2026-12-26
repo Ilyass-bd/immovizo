@@ -1,6 +1,6 @@
-# Atba Immobilier
+# Immovizo
 
-A demo website for a made-up estate agency in Casablanca: homes to buy or rent, what you pay on the first day, and visit requests. *Atba* (عتبة) means the doorstep.
+A demo website for a made-up estate agency in Casablanca: homes to buy or rent, what you pay on the first day, and visit requests. The name joins *immo* (property) and *vision*.
 
 ![The home page](screenshots/home.png)
 
@@ -34,9 +34,9 @@ npm test
 ## Put it online (Cloudflare, free plan)
 
 ```
-npx wrangler d1 create atba-immobilier
+npx wrangler d1 create immovizo
 # put the printed database_id in wrangler.jsonc
-npx wrangler d1 execute atba-immobilier --remote --file=schema.sql
+npx wrangler d1 execute immovizo --remote --file=schema.sql
 npm run deploy
 npx wrangler secret put OWNER_KEY
 ```

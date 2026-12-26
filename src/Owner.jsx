@@ -3,7 +3,7 @@ import config from '../site.config.json'
 import { today, whatsappUrl } from '../shared/rules.js'
 import { homeName, shortDate, slotText, strings } from './i18n.js'
 
-const savedKey = () => { try { return sessionStorage.getItem('atba-key') ?? '' } catch { return '' } }
+const savedKey = () => { try { return sessionStorage.getItem('immovizo-key') ?? '' } catch { return '' } }
 
 export default function Owner({ t, lang, tools }) {
   const [key, setKey] = useState(savedKey)
@@ -22,13 +22,13 @@ export default function Owner({ t, lang, tools }) {
     if (!key) return
     try {
       const [reply, noteReply, stateReply] = await Promise.all([api('visits'), api('notes'), fetch('/api/state')])
-      if (reply.status === 401) { try { sessionStorage.removeItem('atba-key') } catch { /* ignore */ } setKey(''); setError(t.wrong); return }
+      if (reply.status === 401) { try { sessionStorage.removeItem('immovizo-key') } catch { /* ignore */ } setKey(''); setError(t.wrong); return }
       if (!reply.ok || !noteReply.ok || !stateReply.ok) throw new Error()
       setNotes(await noteReply.json())
       setHomes((await stateReply.json()).homes)
       setList(await reply.json())
       setError('')
-      try { sessionStorage.setItem('atba-key', key) } catch { /* ignore */ }
+      try { sessionStorage.setItem('immovizo-key', key) } catch { /* ignore */ }
     } catch { setError(t.loadError) }
   }, [api, key, t])
   useEffect(() => { load(); const timer = setInterval(load, 20000); return () => clearInterval(timer) }, [load])
@@ -79,7 +79,7 @@ export default function Owner({ t, lang, tools }) {
     <main className="owner">
       <div className="ownerhead">
         <a href="#">{t.site}</a>
-        <button className="link" onClick={() => { try { sessionStorage.removeItem('atba-key') } catch { /* ignore */ } setKey(''); setList(null); setTyped('') }}>{t.signOut}</button>
+        <button className="link" onClick={() => { try { sessionStorage.removeItem('immovizo-key') } catch { /* ignore */ } setKey(''); setList(null); setTyped('') }}>{t.signOut}</button>
         {tools}
       </div>
       {error && <p className="error" role="alert">{error} <button className="link" onClick={load}>{t.retry}</button></p>}
