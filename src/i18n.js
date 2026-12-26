@@ -18,7 +18,8 @@ export function homeCount(n, lang) {
 
 export const strings = {
   fr: {
-    sep: ', ', skip: 'Aller aux biens', language: 'Langue', darkMode: 'Mode sombre', nav: 'Menu', navHomes: 'Les biens', navSteps: 'Comment ça marche', navWrite: 'Nous écrire',
+    sep: ', ', skip: 'Aller au contenu',
+    bookVisit: 'Réserver une visite', featured: 'Biens à la une', stories: 'Des lieux à habiter', firstDayLabel: 'Premier jour, frais compris', results: { sale: 'À vendre à Casablanca', rent: 'À louer à Casablanca' }, mapHelp: 'Déplacez la carte pour changer la liste.', noneHere: 'Aucun bien dans cette partie de la carte.', wholeMap: 'Revoir tous les biens', saved: 'Favoris', save: 'Garder en favori', map: 'Carte des biens', showMap: 'Voir la carte', showList: 'Voir la liste', back: 'Tous les biens', language: 'Langue', darkMode: 'Mode sombre', nav: 'Menu', navHomes: 'Les biens', navSteps: 'Comment ça marche', navWrite: 'Nous écrire',
     title: 'Le prix entier, avant de pousser la porte.', intro: 'Des appartements et des villas à Casablanca. Pour chacun : le prix, ce que vous payez le premier jour et les heures de visite libres.',
     sale: 'Acheter', rent: 'Louer', deal: 'Acheter ou louer', area: 'Quartier', anyArea: 'Tous les quartiers', budget: 'Budget maximum', anyBudget: 'Sans limite', rooms: 'Chambres au moins', anyRooms: 'Peu importe',
     sort: 'Trier', sorts: { low: 'Moins chers d’abord', high: 'Plus chers d’abord', big: 'Plus grands d’abord' },
@@ -49,7 +50,8 @@ export const strings = {
     stock: 'Les biens', stockHelp: 'Un bien vendu ou loué reste visible mais ne prend plus de visites.', states: { open: 'Disponible', reserved: 'Réservé', gone: 'Vendu / loué' },
   },
   en: {
-    sep: ', ', skip: 'Skip to the homes', language: 'Language', darkMode: 'Dark mode', nav: 'Menu', navHomes: 'Homes', navSteps: 'How it works', navWrite: 'Write to us',
+    sep: ', ', skip: 'Skip to the content',
+    bookVisit: 'Book a visit', featured: 'Featured homes', stories: 'Places to live in', firstDayLabel: 'First day, fees included', results: { sale: 'Homes for sale in Casablanca', rent: 'Homes to rent in Casablanca' }, mapHelp: 'Move the map to change the list.', noneHere: 'No home in this part of the map.', wholeMap: 'Show them all again', saved: 'Saved', save: 'Save', map: 'Map of the homes', showMap: 'Show the map', showList: 'Show the list', back: 'All homes', language: 'Language', darkMode: 'Dark mode', nav: 'Menu', navHomes: 'Homes', navSteps: 'How it works', navWrite: 'Write to us',
     title: 'The whole price, before you step inside.', intro: 'Flats and villas in Casablanca. For each one: the price, what you pay on the first day and the visiting hours still free.',
     sale: 'Buy', rent: 'Rent', deal: 'Buy or rent', area: 'Neighbourhood', anyArea: 'All neighbourhoods', budget: 'Highest price', anyBudget: 'No limit', rooms: 'At least', anyRooms: 'Any size',
     sort: 'Sort', sorts: { low: 'Cheapest first', high: 'Dearest first', big: 'Largest first' },
@@ -80,7 +82,8 @@ export const strings = {
     stock: 'Homes', stockHelp: 'A sold or let home stays on show but takes no more visits.', states: { open: 'Available', reserved: 'Reserved', gone: 'Sold / let' },
   },
   ar: {
-    sep: '، ', skip: 'انتقل إلى المساكن', language: 'اللغة', darkMode: 'الوضع الليلي', nav: 'القائمة', navHomes: 'المساكن', navSteps: 'كيف نعمل', navWrite: 'راسلونا',
+    sep: '، ', skip: 'انتقل إلى المحتوى',
+    bookVisit: 'احجزوا زيارة', featured: 'مساكن مختارة', stories: 'أماكن للعيش', firstDayLabel: 'اليوم الأول مع المصاريف', results: { sale: 'مساكن للبيع في الدار البيضاء', rent: 'مساكن للكراء في الدار البيضاء' }, mapHelp: 'حركوا الخريطة لتغيير القائمة.', noneHere: 'لا يوجد سكن في هذا الجزء من الخريطة.', wholeMap: 'إظهار كل المساكن', saved: 'المفضلة', save: 'حفظ', map: 'خريطة المساكن', showMap: 'عرض الخريطة', showList: 'عرض القائمة', back: 'كل المساكن', language: 'اللغة', darkMode: 'الوضع الليلي', nav: 'القائمة', navHomes: 'المساكن', navSteps: 'كيف نعمل', navWrite: 'راسلونا',
     title: 'الثمن كاملا، قبل أن تطأ العتبة.', intro: 'شقق وفيلات في الدار البيضاء. لكل سكن: الثمن، وما تؤديه في اليوم الأول، وساعات الزيارة المتاحة.',
     sale: 'شراء', rent: 'كراء', deal: 'شراء أو كراء', area: 'الحي', anyArea: 'كل الأحياء', budget: 'أقصى ثمن', anyBudget: 'بدون حد', rooms: 'غرف النوم على الأقل', anyRooms: 'لا يهم',
     sort: 'الترتيب', sorts: { low: 'الأرخص أولا', high: 'الأغلى أولا', big: 'الأوسع أولا' },
@@ -111,6 +114,11 @@ export const strings = {
     stock: 'المساكن', stockHelp: 'السكن المبيع أو المكترى يبقى ظاهرا لكنه لا يستقبل زيارات.', states: { open: 'متاح', reserved: 'محجوز', gone: 'مبيع / مكترى' },
   },
 }
+
+export const areaName = (config, home, lang) => config.areas.find((a) => a.id === home.area)[lang]
+export const priceText = (home, lang) => home.deal === 'rent' ? strings[lang].perMonth.replace('{p}', money(home.price, lang)) : money(home.price, lang)
+/** Short enough for a pin on the map: "1,25 M". */
+export const shortPrice = (n, lang) => n >= 1_000_000 ? `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(n / 1_000_000)} ${lang === 'ar' ? 'م' : 'M'}` : money(n, lang)
 
 /** "Appartement à Maârif" */
 export const homeName = (config, home, lang) => strings[lang].inArea.replace('{k}', strings[lang].kinds[home.kind]).replace('{a}', config.areas.find((a) => a.id === home.area)[lang])

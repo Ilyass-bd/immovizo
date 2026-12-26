@@ -3,31 +3,374 @@
   "whatsappNumber": "+212701146769",
   "phone": "+212 701 146 769",
   "timeZone": "Africa/Casablanca",
-  "address": { "fr": "Boulevard d’Anfa, Casablanca (adresse fictive)", "en": "Boulevard d’Anfa, Casablanca (sample address)", "ar": "شارع أنفا، الدار البيضاء (عنوان وهمي)" },
-  "visits": { "days": 14, "closedDays": [0], "hours": [10, 11, 12, 14, 15, 16, 17, 18] },
+  "address": {
+    "fr": "Boulevard d’Anfa, Casablanca (adresse fictive)",
+    "en": "Boulevard d’Anfa, Casablanca (sample address)",
+    "ar": "شارع أنفا، الدار البيضاء (عنوان وهمي)"
+  },
+  "visits": {
+    "days": 14,
+    "closedDays": [
+      0
+    ],
+    "hours": [
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
   "fees": {
-    "sale": [ { "id": "registration", "percent": 4 }, { "id": "landRegistry", "percent": 1.5 }, { "id": "notary", "percent": 1 }, { "id": "agency", "percent": 2.5 } ],
-    "rent": { "depositMonths": 2, "agencyMonths": 1 }
+    "sale": [
+      {
+        "id": "registration",
+        "percent": 4
+      },
+      {
+        "id": "landRegistry",
+        "percent": 1.5
+      },
+      {
+        "id": "notary",
+        "percent": 1
+      },
+      {
+        "id": "agency",
+        "percent": 2.5
+      }
+    ],
+    "rent": {
+      "depositMonths": 2,
+      "agencyMonths": 1
+    }
   },
   "areas": [
-    { "id": "maarif", "fr": "Maârif", "en": "Maarif", "ar": "المعاريف" },
-    { "id": "gauthier", "fr": "Gauthier", "en": "Gauthier", "ar": "گوتيي" },
-    { "id": "anfa", "fr": "Anfa", "en": "Anfa", "ar": "أنفا" },
-    { "id": "aindiab", "fr": "Aïn Diab", "en": "Ain Diab", "ar": "عين الذياب" },
-    { "id": "bourgogne", "fr": "Bourgogne", "en": "Bourgogne", "ar": "بوركون" },
-    { "id": "oulfa", "fr": "Oulfa", "en": "Oulfa", "ar": "الألفة" },
-    { "id": "sidimaarouf", "fr": "Sidi Maârouf", "en": "Sidi Maarouf", "ar": "سيدي معروف" },
-    { "id": "californie", "fr": "Californie", "en": "Californie", "ar": "كاليفورنيا" }
+    {
+      "id": "maarif",
+      "fr": "Maârif",
+      "en": "Maarif",
+      "ar": "المعاريف"
+    },
+    {
+      "id": "gauthier",
+      "fr": "Gauthier",
+      "en": "Gauthier",
+      "ar": "گوتيي"
+    },
+    {
+      "id": "anfa",
+      "fr": "Anfa",
+      "en": "Anfa",
+      "ar": "أنفا"
+    },
+    {
+      "id": "aindiab",
+      "fr": "Aïn Diab",
+      "en": "Ain Diab",
+      "ar": "عين الذياب"
+    },
+    {
+      "id": "bourgogne",
+      "fr": "Bourgogne",
+      "en": "Bourgogne",
+      "ar": "بوركون"
+    },
+    {
+      "id": "oulfa",
+      "fr": "Oulfa",
+      "en": "Oulfa",
+      "ar": "الألفة"
+    },
+    {
+      "id": "sidimaarouf",
+      "fr": "Sidi Maârouf",
+      "en": "Sidi Maarouf",
+      "ar": "سيدي معروف"
+    },
+    {
+      "id": "californie",
+      "fr": "Californie",
+      "en": "Californie",
+      "ar": "كاليفورنيا"
+    }
   ],
   "homes": [
-    { "id": "h1", "deal": "sale", "kind": "apartment", "area": "maarif", "price": 1250000, "surface": 86, "bedrooms": 2, "floor": 3, "photos": ["maarif", "kitchen", "bedroom"], "features": ["lift", "balcony"] },
-    { "id": "h2", "deal": "rent", "kind": "studio", "area": "gauthier", "price": 4500, "surface": 38, "bedrooms": 0, "floor": 2, "photos": ["gauthier"], "features": ["furnished", "lift"] },
-    { "id": "h3", "deal": "sale", "kind": "villa", "area": "anfa", "price": 7800000, "surface": 340, "bedrooms": 4, "photos": ["anfa"], "features": ["pool", "garden", "parking"] },
-    { "id": "h4", "deal": "sale", "kind": "apartment", "area": "oulfa", "price": 620000, "surface": 68, "bedrooms": 2, "floor": 4, "photos": ["oulfa"], "features": ["balcony"] },
-    { "id": "h5", "deal": "rent", "kind": "apartment", "area": "bourgogne", "price": 9000, "surface": 112, "bedrooms": 3, "floor": 6, "photos": ["bourgogne", "kitchen"], "features": ["lift", "parking", "furnished"] },
-    { "id": "h6", "deal": "sale", "kind": "apartment", "area": "aindiab", "price": 2600000, "surface": 124, "bedrooms": 3, "floor": 2, "photos": ["aindiab", "bedroom"], "features": ["balcony", "parking", "lift"] },
-    { "id": "h7", "deal": "rent", "kind": "apartment", "area": "sidimaarouf", "price": 5500, "surface": 64, "bedrooms": 1, "floor": 1, "photos": ["sidimaarouf"], "features": ["parking"] },
-    { "id": "h8", "deal": "rent", "kind": "villa", "area": "californie", "price": 22000, "surface": 280, "bedrooms": 4, "photos": ["californie"], "features": ["garden", "parking"] },
-    { "id": "h9", "deal": "sale", "kind": "duplex", "area": "gauthier", "price": 2150000, "surface": 140, "bedrooms": 2, "floor": 5, "photos": ["racine", "kitchen"], "features": ["lift", "parking"] }
+    {
+      "id": "h1",
+      "deal": "sale",
+      "kind": "apartment",
+      "area": "maarif",
+      "price": 1250000,
+      "surface": 86,
+      "bedrooms": 2,
+      "floor": 3,
+      "photos": [
+        "maarif",
+        "kitchen",
+        "bedroom"
+      ],
+      "features": [
+        "lift",
+        "balcony"
+      ],
+      "lat": 33.5765,
+      "lng": -7.634,
+      "title": {
+        "fr": "Lumière d’après-midi à Maârif",
+        "en": "Afternoon light in Maarif",
+        "ar": "ضوء العصر في المعاريف"
+      },
+      "story": {
+        "fr": "Un séjour plein sud qui s’ouvre sur un balcon planté, au troisième étage avec ascenseur.",
+        "en": "A south-facing living room that opens onto a planted balcony, on the third floor with a lift.",
+        "ar": "صالون جنوبي يطل على شرفة خضراء، في الطابق الثالث مع مصعد."
+      }
+    },
+    {
+      "id": "h2",
+      "deal": "rent",
+      "kind": "studio",
+      "area": "gauthier",
+      "price": 4500,
+      "surface": 38,
+      "bedrooms": 0,
+      "floor": 2,
+      "photos": [
+        "gauthier"
+      ],
+      "features": [
+        "furnished",
+        "lift"
+      ],
+      "lat": 33.5915,
+      "lng": -7.629,
+      "title": {
+        "fr": "Un petit studio lumineux",
+        "en": "A small, bright studio",
+        "ar": "ستوديو صغير ومضيء"
+      },
+      "story": {
+        "fr": "Tout est à portée de main : meublé, clair, au deuxième étage en plein Gauthier.",
+        "en": "Everything within reach: furnished, light, on the second floor in the middle of Gauthier.",
+        "ar": "كل شيء قريب منكم: مفروش ومنير، في الطابق الثاني وسط گوتيي."
+      }
+    },
+    {
+      "id": "h3",
+      "deal": "sale",
+      "kind": "villa",
+      "area": "anfa",
+      "price": 7800000,
+      "surface": 340,
+      "bedrooms": 4,
+      "photos": [
+        "anfa"
+      ],
+      "features": [
+        "pool",
+        "garden",
+        "parking"
+      ],
+      "lat": 33.5875,
+      "lng": -7.662,
+      "title": {
+        "fr": "La maison-jardin d’Anfa",
+        "en": "The garden house in Anfa",
+        "ar": "دار الحديقة في أنفا"
+      },
+      "story": {
+        "fr": "Quatre chambres autour d’une piscine, à l’ombre des grandes feuilles.",
+        "en": "Four bedrooms around a pool, in the shade of broad green leaves.",
+        "ar": "أربع غرف نوم حول مسبح، في ظل أوراق خضراء واسعة."
+      }
+    },
+    {
+      "id": "h4",
+      "deal": "sale",
+      "kind": "apartment",
+      "area": "oulfa",
+      "price": 620000,
+      "surface": 68,
+      "bedrooms": 2,
+      "floor": 4,
+      "photos": [
+        "oulfa"
+      ],
+      "features": [
+        "balcony"
+      ],
+      "lat": 33.559,
+      "lng": -7.68,
+      "title": {
+        "fr": "Un premier chez-soi à Oulfa",
+        "en": "A first home in Oulfa",
+        "ar": "أول سكن في الألفة"
+      },
+      "story": {
+        "fr": "Deux chambres, un séjour vivant et un balcon, pour commencer sans se ruiner.",
+        "en": "Two bedrooms, a lively living room and a balcony: a start that does not break the bank.",
+        "ar": "غرفتا نوم وصالون مريح وشرفة: بداية دون إرهاق الميزانية."
+      }
+    },
+    {
+      "id": "h5",
+      "deal": "rent",
+      "kind": "apartment",
+      "area": "bourgogne",
+      "price": 9000,
+      "surface": 112,
+      "bedrooms": 3,
+      "floor": 6,
+      "photos": [
+        "bourgogne",
+        "kitchen"
+      ],
+      "features": [
+        "lift",
+        "parking",
+        "furnished"
+      ],
+      "lat": 33.5975,
+      "lng": -7.644,
+      "title": {
+        "fr": "Le salon galerie de Bourgogne",
+        "en": "A gallery living room in Bourgogne",
+        "ar": "صالون كالمعرض في بوركون"
+      },
+      "story": {
+        "fr": "Trois chambres et des murs qui appellent les tableaux, au sixième étage.",
+        "en": "Three bedrooms and walls that ask for pictures, on the sixth floor.",
+        "ar": "ثلاث غرف نوم وجدران تنادي اللوحات، في الطابق السادس."
+      }
+    },
+    {
+      "id": "h6",
+      "deal": "sale",
+      "kind": "apartment",
+      "area": "aindiab",
+      "price": 2600000,
+      "surface": 124,
+      "bedrooms": 3,
+      "floor": 2,
+      "photos": [
+        "aindiab",
+        "bedroom"
+      ],
+      "features": [
+        "balcony",
+        "parking",
+        "lift"
+      ],
+      "lat": 33.5935,
+      "lng": -7.689,
+      "title": {
+        "fr": "La terrasse d’Aïn Diab",
+        "en": "The terrace at Ain Diab",
+        "ar": "شرفة عين الذياب"
+      },
+      "story": {
+        "fr": "On dîne dehors presque toute l’année, à deux pas de l’océan.",
+        "en": "Dinner outside almost all year, a short way from the ocean.",
+        "ar": "العشاء في الخارج طيلة السنة تقريبا، على مقربة من المحيط."
+      }
+    },
+    {
+      "id": "h7",
+      "deal": "rent",
+      "kind": "apartment",
+      "area": "sidimaarouf",
+      "price": 5500,
+      "surface": 64,
+      "bedrooms": 1,
+      "floor": 1,
+      "photos": [
+        "sidimaarouf"
+      ],
+      "features": [
+        "parking"
+      ],
+      "lat": 33.53,
+      "lng": -7.645,
+      "title": {
+        "fr": "Calme à Sidi Maârouf",
+        "en": "Quiet in Sidi Maarouf",
+        "ar": "هدوء في سيدي معروف"
+      },
+      "story": {
+        "fr": "Une chambre claire et un parking, près des bureaux.",
+        "en": "A bright bedroom and a parking space, close to the offices.",
+        "ar": "غرفة نوم مضيئة ومرآب، قرب المكاتب."
+      }
+    },
+    {
+      "id": "h8",
+      "deal": "rent",
+      "kind": "villa",
+      "area": "californie",
+      "price": 22000,
+      "surface": 280,
+      "bedrooms": 4,
+      "photos": [
+        "californie"
+      ],
+      "features": [
+        "garden",
+        "parking"
+      ],
+      "lat": 33.546,
+      "lng": -7.625,
+      "title": {
+        "fr": "Vivre dehors en Californie",
+        "en": "Living outdoors in Californie",
+        "ar": "العيش في الهواء الطلق بكاليفورنيا"
+      },
+      "story": {
+        "fr": "Une villa dont le salon continue dans le jardin.",
+        "en": "A villa whose living room carries on into the garden.",
+        "ar": "فيلا يمتد صالونها إلى الحديقة."
+      }
+    },
+    {
+      "id": "h9",
+      "deal": "sale",
+      "kind": "duplex",
+      "area": "gauthier",
+      "price": 2150000,
+      "surface": 140,
+      "bedrooms": 2,
+      "floor": 5,
+      "photos": [
+        "racine",
+        "kitchen"
+      ],
+      "features": [
+        "lift",
+        "parking"
+      ],
+      "lat": 33.5885,
+      "lng": -7.634,
+      "title": {
+        "fr": "Le duplex en briques de Gauthier",
+        "en": "The brick duplex in Gauthier",
+        "ar": "دوبلكس الآجر في گوتيي"
+      },
+      "story": {
+        "fr": "Hauts plafonds, mezzanine et cuisine ouverte sur 140 m².",
+        "en": "High ceilings, a mezzanine and an open kitchen across 140 m².",
+        "ar": "سقف عال وطابق علوي ومطبخ مفتوح على 140 م²."
+      }
+    }
+  ],
+  "featured": [
+    "h3",
+    "h6",
+    "h9",
+    "h8",
+    "h1",
+    "h5"
   ]
 }

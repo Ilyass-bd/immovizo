@@ -99,10 +99,13 @@ test('a guest can write on the site; only the owner reads it', async () => {
 test('every language is complete and every home has its pictures and area', () => {
   const keys = Object.keys(strings.fr)
   for (const lang of ['en', 'ar']) assert.deepEqual(Object.keys(strings[lang]), keys, lang)
+  for (const id of config.featured) assert.ok(config.homes.some((h) => h.id === id), id)
   for (const h of config.homes) {
     assert.ok(config.areas.some((a) => a.id === h.area), h.id)
     for (const photo of h.photos) assert.ok(existsSync(new URL(`../public/photos/${photo}.webp`, import.meta.url)), photo)
     for (const f of h.features) assert.ok(strings.fr.features[f], f)
     assert.ok(strings.fr.kinds[h.kind], h.kind)
+    for (const lang of ['fr', 'en', 'ar']) assert.ok(h.title[lang] && h.story[lang], h.id + ' ' + lang)
+    assert.ok(h.lat > 33.4 && h.lat < 33.7 && h.lng > -7.8 && h.lng < -7.5, h.id + ' is not in Casablanca')
   }
 })

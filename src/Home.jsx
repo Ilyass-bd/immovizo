@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import config from '../site.config.json'
 import { checkVisit, firstDay, freeHours, visitDays, whatsappUrl } from '../shared/rules.js'
-import { bedrooms, homeName, money, shortDate } from './i18n.js'
+import { bedrooms, homeName, money, priceText, shortDate } from './i18n.js'
 
-/** The sheet of one home: pictures, the first-day cost, then the visit request. */
-export default function Home({ t, lang, home, status, busy, close, reload }) {
+/** One home, told like a magazine page: pictures, story, first-day cost, then the visit request. */
+export default function Home({ t, lang, home, homes, busy, offline, reload, saved, save }) {
+  const status = homes[home.id] ?? 'open'
   const days = visitDays(config)
   const [form, setForm] = useState({ name: '', phone: '', message: '', website: '' })
   const [day, setDay] = useState(() => days.find((d) => freeHours(config, busy, d).length) ?? days[0])
   const [hour, setHour] = useState(null)
-  const [photo, setPhoto] = useState(home.photos[0])
   const [errors, setErrors] = useState([])
   const [step, setStep] = useState('edit')
-  const sheet = useRef(null)
   const done = useRef(null)
-  useEffect(() => { if (!sheet.current.open) sheet.current.showModal() }, [])
   useEffect(() => { if (step === 'ok') done.current.focus() }, [step])
 
   const name = homeName(config, home, lang)
@@ -46,12 +44,13 @@ export default function Home({ t, lang, home, status, busy, close, reload }) {
     <div role="status">
       <h3 ref={done} tabIndex={-1}>{t.ok}</h3>
       <p>{t.okText.replace('{n}', form.name.trim()).split('{p}').map((part, i) => i ? <span key={i}><bdi dir="ltr">{form.phone}</bdi>{part}</span> : part)}</p>
-      <button className="button" onClick={() => sheet.current.close()}>{t.close}</button>
+      <a className="button" href="#/search">{t.back}</a>
     </div>
   )
   else visit = (
     <form onSubmit={send} noValidate>
-      <h3>{t.visitTitle}</h3>
+      <h2>{t.visitTitle}</h2>
+      {offline && <p className="muted">{t.offline}</p>}
       <label>{t.day}<select name="day" value={day} onChange={(e) => { setDay(e.target.value); setHour(null) }}>{days.map((d) => <option key={d} value={d}>{shortDate(d, lang)}</option>)}</select></label>
       <fieldset>
         <legend>{t.hour}</legend>
@@ -69,24 +68,33 @@ export default function Home({ t, lang, home, status, busy, close, reload }) {
   )
 
   return (
-    <dialog ref={sheet} className="sheet" onClose={close} onClick={(e) => e.target === sheet.current && sheet.current.close()} aria-label={name}>
-      <div>
-        <button className="close" onClick={() => sheet.current.close()} aria-label={t.close}><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button>
-        <img className="shot" src={`/photos/${photo}.webp`} alt="" width="1100" height="825" />
-        {home.photos.length > 1 && <div className="thumbs">{home.photos.map((p, i) => <button key={p} aria-label={`${i + 1} / ${home.photos.length}`} aria-pressed={photo === p} onClick={() => setPhoto(p)}><img src={`/photos/${p}.webp`} alt="" width="1100" height="825" /></button>)}</div>}
-        <div className="body">
+    <article className="detail">
+      <p><a href="#/search">{t.back}</a></p>
+      <header>
+        <h1>{home.title[lang]}</h1>
+        <p>{home.story[lang]}</p>
+      </header>
+      <div className={home.photos.length > 1 ? 'gallery many' : 'gallery'}>
+        {home.photos.map((p) => <img key={p} src={`/photos/${p}.webp`} alt="" width="1100" height="825" />)}
+      </div>
+      <div className="columns">
+        <div>
           <h2>{name}</h2>
-          <p>{t.surface.replace('{n}', home.surface)}{t.sep}{bedrooms(home.bedrooms, lang)}{home.floor ? t.sep + t.floor.replace('{n}', home.floor) : ''}</p>
+          <dl className="data">
+            <div><dt>{t[home.deal]}</dt><dd><bdi>{priceText(home, lang)}</bdi></dd></div>
+            <div><dt>{t.surface.replace('{n}', home.surface)}</dt><dd>{bedrooms(home.bedrooms, lang)}{home.floor ? t.sep + t.floor.replace('{n}', home.floor) : ''}</dd></div>
+          </dl>
           <ul className="features">{home.features.map((f) => <li key={f}>{t.features[f]}</li>)}</ul>
-          <h3>{t.firstDay}</h3>
-          <dl className="cost">
+          <button className="button line" aria-pressed={saved.includes(home.id)} onClick={() => save(home.id)}>{saved.includes(home.id) ? '♥' : '♡'} {t.save}</button>
+          <h2>{t.firstDay}</h2>
+          <dl className="data">
             {cost.lines.map((l) => <div key={l.id}><dt>{t.lines[l.id]}{l.percent ? <span className="muted"> {l.percent} %</span> : null}</dt><dd><bdi>{money(l.amount, lang)}</bdi></dd></div>)}
             <div className="sum"><dt>{t.total}</dt><dd><bdi>{money(cost.total, lang)}</bdi></dd></div>
           </dl>
           <p className="muted small">{t.estimate}</p>
-          {visit}
         </div>
+        <aside>{visit}</aside>
       </div>
-    </dialog>
+    </article>
   )
 }
