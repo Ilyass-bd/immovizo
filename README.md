@@ -2,6 +2,8 @@
 
 A demo website for a made-up estate agency in Casablanca: homes to buy or rent, what you pay on the first day, and visit requests. The name joins *immo* (property) and *vision*.
 
+**Live demo: https://immovizo.ilyass-bd.workers.dev**
+
 ![The home page](screenshots/home.png)
 
 ## How it works
