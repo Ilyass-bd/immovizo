@@ -6,6 +6,7 @@ import Search, { start } from './Search.jsx'
 import Home from './Home.jsx'
 import Write from './Write.jsx'
 import Owner from './Owner.jsx'
+import MadeBy from './MadeBy.jsx'
 
 const languages = { fr: ['FR', 'Français'], en: ['EN', 'English'], ar: ['ع', 'العربية'] }
 const read = (key) => { try { return localStorage.getItem(key) } catch { return null } }
@@ -99,7 +100,7 @@ export default function App() {
           <p className="brand"><bdi>{config.name}</bdi></p>
           <address>{config.address[lang]}<br /><a href={`tel:${config.phone.replace(/\s/g, '')}`} dir="ltr">{config.phone}</a><br /><a href={`mailto:${config.email}`} dir="ltr">{config.email}</a><br /><a href="#/write">{t.navWrite}</a></address>
           <p className="muted">{t.sample}<br /><a href="#/owner">{t.owner}</a></p>
-        </footer>
+        <MadeBy lang={lang} /></footer>
       )}
     </div>
   )
