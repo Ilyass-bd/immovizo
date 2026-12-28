@@ -23,6 +23,7 @@ export default function Owner({ t, lang, tools }) {
     try {
       const [reply, noteReply, stateReply] = await Promise.all([api('visits'), api('notes'), fetch('/api/state')])
       if (reply.status === 401) { try { sessionStorage.removeItem('immovizo-key') } catch { /* ignore */ } setKey(''); setError(t.wrong); return }
+      if (reply.status === 429) { try { sessionStorage.removeItem('immovizo-key') } catch { /* ignore */ } setKey(''); setError(t.lockedOut); return }
       if (!reply.ok || !noteReply.ok || !stateReply.ok) throw new Error()
       setNotes(await noteReply.json())
       setHomes((await stateReply.json()).homes)
