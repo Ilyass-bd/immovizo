@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import config from '../site.config.json'
+import { whatsappUrl } from '../shared/rules.js'
 import { strings } from './i18n.js'
+import { entries } from './entries.js'
+import { common, texts } from './helper-texts.js'
+import { reveal } from './search.js'
+import Finder from './Finder.jsx'
+import Helper, { HelperButton } from './Helper.jsx'
+import { Drawer, MenuButton } from './Menu.jsx'
 import Cinema from './Cinema.jsx'
 import Search, { start } from './Search.jsx'
 import Home from './Home.jsx'
@@ -24,7 +31,10 @@ export default function App() {
   const [saved, setSaved] = useState(firstSaved)
   const [state, setState] = useState({ busy: [], homes: {} })
   const [offline, setOffline] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [helper, setHelper] = useState(false)
   const t = strings[lang]
+  const words = texts[lang]
 
   const load = useCallback(async () => {
     try {
@@ -54,7 +64,15 @@ export default function App() {
     setSaved(next)
     write('immovizo-saved', JSON.stringify(next))
   }
-  const browse = (deal) => { setFilters({ ...start, deal }); location.hash = '#/search' }
+  const browse = (deal, extra) => { setFilters({ ...start, deal, ...extra }); location.hash = '#/search' }
+  // Homes already sold or rented are not searched or suggested.
+  const open = config.homes.filter((h) => state.homes[h.id] !== 'gone')
+  const found = entries(lang).filter((e) => open.some((h) => h.id === e.id))
+  const show = (id) => { location.hash = `#/home/${id}` }
+  const suggestion = (id) => {
+    const x = found.find((e) => e.id === id)
+    return x && { ...x, photo: `/${x.photo}`, show: () => show(id), act: { label: words.visit, run: () => { show(id); setTimeout(() => reveal('visit', 'start'), 200) } } }
+  }
 
   const tools = (
     <div className="tools">
@@ -74,11 +92,26 @@ export default function App() {
   const detail = config.homes.find((h) => hash === `#/home/${h.id}`)
   const page = detail ? 'home' : hash === '#/search' ? 'search' : hash === '#/write' ? 'write' : 'cinema'
   const shared = { t, lang, homes: state.homes, saved, save }
+  const area = (id) => open.filter((h) => h.area === id)
+  const groups = [
+    { title: t.deal, links: ['sale', 'rent'].map((d) => ({ label: t[d], count: open.filter((h) => h.deal === d).length, current: page === 'search' && filters.deal === d && !filters.area && !filters.savedOnly, onClick: () => browse(d) })) },
+    { title: words.homes, links: config.areas.filter((a) => area(a.id).length).map((a) => ({
+      label: a[lang], count: area(a.id).length, current: page === 'search' && filters.area === a.id,
+      // Opens the deal that has homes in this area.
+      onClick: () => browse(area(a.id).some((h) => h.deal === filters.deal) ? filters.deal : area(a.id)[0].deal, { area: a.id }),
+    })) },
+    { links: [
+      { label: t.saved, count: saved.length, onClick: () => browse(config.homes.find((h) => h.id === saved[0])?.deal ?? filters.deal, { savedOnly: true }) },
+      { label: words.button, onClick: () => setHelper(true) },
+      { label: words.contact, onClick: () => { location.hash = '#/write' } },
+    ] },
+  ]
 
   return (
     <div className={`page-${page}`}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main').focus() }}>{t.skip}</a>
       <header className="top">
+        <MenuButton label={words.menu} onClick={() => setMenu(true)} />
         <a href="#/" className="brand"><bdi>{config.name}</bdi></a>
         <nav aria-label={t.nav}>
           <button onClick={() => browse('sale')}>{t.sale}</button>
@@ -86,6 +119,7 @@ export default function App() {
           <a href="#/write">{t.navWrite}</a>
         </nav>
         {tools}
+        <Finder lang={lang} entries={found} onPick={show} onHelp={() => setHelper(true)} />
       </header>
 
       <main id="main" tabIndex={-1}>
@@ -94,6 +128,10 @@ export default function App() {
         {page === 'home' && <Home key={detail.id} {...shared} home={detail} busy={state.busy} offline={offline} reload={load} />}
         {page === 'write' && <Write t={t} lang={lang} />}
       </main>
+
+      <HelperButton lang={lang} raised={page === 'search'} onClick={() => setHelper(true)} />
+      <Drawer open={menu} onClose={() => setMenu(false)} label={words.menu} closeLabel={common[lang].close} groups={groups} />
+      <Helper open={helper} onClose={() => setHelper(false)} lang={lang} item={suggestion} contactUrl={(text) => whatsappUrl(config.whatsappNumber, text)} />
 
       {page !== 'search' && (
         <footer>

@@ -20,6 +20,17 @@ French, English and Arabic (right to left), light and dark, desktop and phone.
 
 ![The agency screen](screenshots/owner.png)
 
+## Search, side menu and AI advice
+
+- **Search bar:** homes by name, area, type, bedrooms or features, from every page. Accents, capitals and Arabic spelling variants do not matter, and results appear while typing. What can be found is built in `src/entries.js`.
+- **Side menu:** the sections of the site, one tap away.
+- **AI advice chat:** it suggests homes to buy or to rent for an area, a number of bedrooms and a budget, then opens the visit form of that home. It can only suggest what is in `site.config.json`: anything else the AI might invent is removed by the server. What it knows and its rules are in `worker/advice.js`, its texts in `src/helper-texts.js`.
+- The search page with its filters and map is `src/Search.jsx`; the quick search in the header is `src/Finder.jsx`. The side menu opens as a panel on every screen size, because the pages fill the whole screen.
+
+The chat runs on Cloudflare Workers AI and needs no key. Cloudflare's free plan includes a daily allowance **shared by all the sites of the same account**; once it is used up, the chat says it is unavailable and offers WhatsApp, and the rest of the site keeps working. On a paid plan, use above the allowance is billed. One client can ask at most 8 questions a minute and the whole site 40 (`wrangler.jsonc`).
+
+**Privacy:** what a client writes in the chat is sent to Cloudflare to get the answer. The site does not save or log it, and the chat asks clients not to write personal details.
+
 ## Make it yours
 
 Homes, neighbourhoods, fee percentages, visit hours and the WhatsApp number are in `site.config.json`. Texts are in `src/i18n.js`. The fees are sample figures: check them with a notary before real use.

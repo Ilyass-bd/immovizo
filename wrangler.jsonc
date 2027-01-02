@@ -5,5 +5,12 @@
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
   // The id of the online database, as printed by "wrangler d1 create".
-  "d1_databases": [{ "binding": "DB", "database_name": "immovizo", "database_id": "1a0ddce1-8dc7-4c71-b5f9-df74f5224401" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "immovizo", "database_id": "1a0ddce1-8dc7-4c71-b5f9-df74f5224401" }],
+  // The advice chat (worker/advice.js). Workers AI needs no key; "remote" makes it work in "npm start" too.
+  "ai": { "binding": "AI", "remote": true },
+  // At most 8 questions a minute for one client and 40 for the whole site.
+  "ratelimits": [
+    { "name": "CLIENT_LIMIT", "namespace_id": "4241", "simple": { "limit": 8, "period": 60 } },
+    { "name": "SHOP_LIMIT", "namespace_id": "4242", "simple": { "limit": 40, "period": 60 } }
+  ]
 }

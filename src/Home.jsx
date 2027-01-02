@@ -48,7 +48,7 @@ export default function Home({ t, lang, home, homes, busy, offline, reload, save
     </div>
   )
   else visit = (
-    <form onSubmit={send} noValidate>
+    <form id="visit" tabIndex={-1} onSubmit={send} noValidate>
       <h2>{t.visitTitle}</h2>
       {offline && <p className="muted">{t.offline}</p>}
       <label>{t.day}<select name="day" value={day} onChange={(e) => { setDay(e.target.value); setHour(null) }}>{days.map((d) => <option key={d} value={d}>{shortDate(d, lang)}</option>)}</select></label>

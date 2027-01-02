@@ -14,6 +14,9 @@
 }
 
 * { box-sizing: border-box; }
+/* Colours of the search bar, side menu and advice chat. */
+:root { --h-bg: var(--bg); --h-card: var(--surface); --h-ink: var(--text); --h-muted: var(--muted); --h-soft: var(--line); --h-button: var(--action); --h-button-ink: var(--on-action); --h-radius: 0px; --h-round: 0px; }
+[tabindex='-1']:focus { outline: none; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.55 var(--body); -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p, ul, dl, dd, figure, fieldset, table { margin: 0; padding: 0; }
 h1, h2, h3, .brand { font-family: var(--display); font-weight: 800; line-height: 1.1; text-wrap: balance; }
@@ -54,6 +57,11 @@ legend { padding: 0; margin-bottom: 0.4rem; font-weight: 700; }
 .tools button { min-width: 36px; height: 44px; padding: 0; border: 0; background: none; }
 .languages button[aria-pressed="true"] { font-weight: 800; box-shadow: inset 0 -3px var(--lamp); }
 .theme { display: grid; place-items: center; }
+
+/* The pages fill the screen, so the menu opens as a side panel on every size. */
+.top .menu-button { display: grid; margin-inline: -0.6rem -1rem; }
+.top .finder { order: 4; margin-block: 0.3rem; }
+@media (min-width: 64rem) { .top .finder { flex: 0 1 20rem; order: 0; } }
 
 /* Cinema: one home fills the screen. */
 .page-cinema .top { position: absolute; z-index: 2; inset: 0 0 auto; color: #fff; }
