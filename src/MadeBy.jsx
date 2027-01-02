@@ -1,5 +1,6 @@
 import config from '../site.config.json'
 import './madeby.css'
+import MoreSites from './MoreSites.jsx'
 
 const text = {
   fr: ['Vous voulez un site comme celui-ci ?', 'Bonjour, j’ai vu le site {site}, je veux un site comme ça.'],
@@ -13,5 +14,10 @@ export default function MadeBy({ lang }) {
   const site = config.brand?.name ?? config.name
   const [question, message] = text[lang]
   const href = `https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message.replace('{site}', typeof site === 'string' ? site : site[lang]))}`
-  return <p className="made">{question} <a href={href} target="_blank" rel="noreferrer"><span><bdi>{name}</bdi> · WhatsApp</span></a></p>
+  return (
+    <>
+      <p className="made">{question} <a href={href} target="_blank" rel="noreferrer"><span><bdi>{name}</bdi> · WhatsApp</span></a></p>
+      <MoreSites lang={lang} />
+    </>
+  )
 }
